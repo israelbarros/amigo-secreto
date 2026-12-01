@@ -1,6 +1,5 @@
-# Ignorar arquivos de sistema e pastas de dependências
+# Ignorar chaves de configuração e arquivos de sistema
+config.js
 .DS_Store
 .vscode/
 node_modules/
-# config.js (comentado para permitir o upload temporário)
-# config.js
