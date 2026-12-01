@@ -1,5 +1,4 @@
-# Ignorar chaves de configuração e arquivos de sistema
-config.js
+# Ignorar arquivos de sistema
 .DS_Store
 .vscode/
 node_modules/
