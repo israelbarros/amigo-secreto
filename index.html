@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fontdiner+Swanky&family=Yuyu&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=33" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="lumiere-conteneur" id="lumiere-conteneur" aria-hidden="true">
+      <span class="lumiere l1"></span>
+      <span class="lumiere l2"></span>
+      <span class="lumiere l3"></span>
+      <span class="lumiere l4"></span>
+      <span class="lumiere l5"></span>
+    </div>
+    <h1>Amigo Secreto</h1>
+    <p class="sous-titre">Organisez un tirage secret, simple et joyeux pour toute la famille.</p>
+  </header>
+
+  <main class="conteneur">
+    <section id="vue-participants" class="vue cache">
+      <h2>Participants</h2>
+      <p class="aide-couples">Cliquez sur deux personnes pour les relier d’une cordelette colorée — cliquez sur une cordelette pour la retirer. Les personnes liées ne pourront pas se tirer mutuellement.</p>
+      <div class="tableau-participants" id="tableau-participants">
+        <svg id="svg-couples" class="svg-couples" aria-hidden="true"></svg>
+        <ul id="liste-participants" class="liste noeuds"></ul>
+      </div>
+      <p id="message-participants" class="message" hidden></p>
+      <form id="formulaire-participant" class="formulaire">
+        <input id="champ-prenom" type="text" placeholder="Prénom" autocomplete="off" />
+        <input id="champ-nom" type="text" placeholder="Nom" autocomplete="off" />
+        <input id="champ-email" type="email" placeholder="Adresse e-mail" autocomplete="off" />
+        <button type="submit" id="btn-ajouter-participant" class="btn btn-primaire">Ajouter</button>
+      </form>
+      <button id="btn-continuer-participants" class="btn btn-primaire">Continuer vers le tirage</button>
+    </section>
+
+    <section id="vue-tirage" class="vue cache">
+      <h2>Tirage</h2>
+      <p>Nombre de participants : <span id="compteur-participants">0</span></p>
+      <div id="zone-des" class="zone-des" hidden aria-hidden="true">
+        <div id="de-1" class="de de-1"></div>
+        <div id="de-2" class="de de-2"></div>
+      </div>
+      <button id="btn-lancer-tirage" class="btn btn-primaire">Lancer le tirage</button>
+      <p id="message-tirage" class="message" hidden></p>
+      <button id="btn-continuer-tirage" class="btn btn-primaire" hidden>Passer à l’envoi</button>
+      <button id="btn-retour-tirage" class="btn btn-secondaire">Retour</button>
+    </section>
+
+    <section id="vue-envoi" class="vue cache">
+      <h2>Envoi des e-mails</h2>
+      <button id="btn-envoyer" class="btn btn-primaire">Envoyer les e-mails</button>
+      <div class="progression" id="progression">
+        <div id="barre-progression"></div>
+      </div>
+      <p id="texte-progression">0 / 0 e-mails envoyés</p>
+      <p id="message-envoi" class="message" hidden></p>
+      <ul id="liste-statuts-envoi" class="liste"></ul>
+      <button id="btn-renvoyer-echecs" class="btn btn-secondaire">Renvoyer uniquement les échecs</button>
+      <button id="btn-retour-envoi" class="btn btn-secondaire">Retour</button>
+    </section>
+
+    <section id="vue-fin" class="vue cache">
+      <h2>Envoi terminé</h2>
+      <p id="message-fin">Tous les e-mails ont été envoyés.</p>
+      <button id="btn-effacer-tirage" class="btn btn-danger">Effacer définitivement le tirage</button>
+      <button id="btn-retour-fin" class="btn btn-secondaire">Retour</button>
+    </section>
+  </main>
+
+  <div id="bandeau-simulation" class="bandeau" hidden>
+    <p>Mode simulation : aucun e-mail réel n’a été envoyé.</p>
+  </div>
+
+  <script type="module" src="./app.js?v=33"></script>
+</body>
+</html>
