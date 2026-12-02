@@ -149,6 +149,10 @@ body {
   flex: 0 0 auto;
 }
 
+#btn-continuer-participants {
+  margin-top: 30px;
+}
+
 input,
 select {
   padding: 10px;
@@ -169,8 +173,8 @@ select {
 }
 
 #vue-participants h2 {
-  color: #AD864B;
-  text-shadow: 0 0 10px rgba(173, 134, 75, 0.55);
+  color: #dec195;
+  text-shadow: 0 0 10px rgba(222, 193, 149, 0.55);
 }
 
 #vue-participants .aide-couples {
@@ -280,6 +284,10 @@ select {
 
 .liste.noeuds .participant.vide {
   grid-column: 1 / -1;
+}
+
+.liste.noeuds .participant.vide::after {
+  display: none;
 }
 
 @media (max-width: 900px) {
