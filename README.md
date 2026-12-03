@@ -104,30 +104,6 @@ export const EMAILJS_PUBLIC_KEY = "votre_cle_publique";
 7. **Renvoyer uniquement les échecs**.
 8. **Effacer définitivement le tirage**.
 
-## Version simple : un seul fichier HTML
-
-Pour une utilisation « clique et ça marche » (par exemple si vous confiez la tablette/l’ordinateur à quelqu’un qui n’a pas Python), le projet propose **`amigo-secreto.html`** :
-
-- Tout le CSS est **intégré** dans une balise `<style>`.
-- Tout le JavaScript (algorithme de tirage + envoi EmailJS) est **intégré** dans un seul `<script>` classique (aucun module ES).
-- Les identifiants EmailJS sont **pré-configurés** dans le fichier.
-- Seuls les polices **Google Fonts** et le **SDK EmailJS** sont chargés depuis un CDN (connexion Internet requise).
-
-**Pour l’utiliser :** double-cliquer sur `amigo-secreto.html` (ou l’ouvrir dans le navigateur). Aucun serveur local n’est nécessaire.
-
 ## Mode simulation
 
 Si les identifiants EmailJS (`EMAILJS_PUBLIC_KEY`, `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`) sont vides ou égaux à `VOTRE_CLE_PUBLIQUE`, l’application passe en **mode simulation** : aucun e-mail réel n’est envoyé, les envois sont simulés et un bandeau l’indique.
-
-Dans la version **`amigo-secreto.html`** (fichier unique), les identifiants réels sont déjà injectés : l’envoi se fait directement via EmailJS.
-
-## Dépannage
-
-- L’application ne se charge pas : utiliser `python3 -m http.server 8000` (les modules ES ne fonctionnent pas via `file://`).
-- Port 8000 occupé : changer de port et mettre à jour l’adresse dans le navigateur.
-
-## Confidentialité et limites
-
-Dans une application 100 % front-end, une personne technique ayant accès au navigateur de l’organisateur pourrait techniquement inspecter les données en mémoire ou les requêtes réseau.
-
-Nous recommandons que l’organisateur soit une personne de confiance.

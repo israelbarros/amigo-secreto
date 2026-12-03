@@ -2,3 +2,6 @@
 .DS_Store
 .vscode/
 node_modules/
+
+# Ignorar chaves de configuração
+config.js
